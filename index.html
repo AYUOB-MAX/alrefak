@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظومة نتائج جامعة الرفاق</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="login-page">
+        <div class="login-card">
+            <span class="close-btn">&times;</span>
+            <h2>دخول</h2>
+            <div class="input-group">
+                <input type="text" id="student_id" placeholder="رقم القيد">
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" placeholder="كلمة المرور">
+            </div>
+            <button class="btn-submit" onclick="validateLogin()">دخول</button>
+            <a href="#" class="forgot-link">هل نسيت كلمة المرور ؟</a>
+        </div>
+    </div>
+
+    <div id="dashboard" class="hidden">
+        <aside class="sidebar">
+            <div class="menu-item active"><i class="fas fa-home"></i><span>الرئيسية</span></div>
+            <div class="menu-item"><i class="fas fa-chart-bar"></i><span>عرض النتيجة</span></div>
+            <div class="menu-item"><i class="fas fa-eye"></i><span>المواد المتبقية</span></div>
+            <div class="menu-item"><i class="fas fa-undo"></i><span>تقديم شكوى</span></div>
+            <div class="menu-item"><i class="fas fa-keyboard"></i><span>تغيير المرور</span></div>
+        </aside>
+
+        <main class="main-content">
+            <div class="content-wrapper">
+                <h1 class="term-title">فصل الدراسي الخريف 2025</h1>
+                
+                <table class="result-table">
+                    <thead>
+                        <tr>
+                            <th class="small-col">الحالة</th>
+                            <th>المجموع</th>
+                            <th>النهائي</th>
+                            <th>النصفي</th>
+                            <th>المادة</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-body">
+                        </tbody>
+                </table>
+            </div>
+
+            <footer class="site-footer">
+                <p>جامعة الرفاق للعلوم التطبيقية و الانسانية © 2022-2023</p>
+                <p class="designer">Design by : Ali Belhaj</p>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        function validateLogin() {
+            const id = document.getElementById('student_id').value;
+            const pass = document.getElementById('password').value;
+
+            if (id === "3919002" && pass === "600500") {
+                document.getElementById('login-page').classList.add('hidden');
+                document.getElementById('dashboard').classList.remove('hidden');
+                loadStudentData();
+            } else {
+                alert("بيانات الدخول غير صحيحة!");
+            }
+        }
+
+        function loadStudentData() {
+            const data = [
+                {name: "فيزياء 1", n: 35, f: 45, t: 80, grade: "جيد جداً", colorClass: "row-blue-white"},
+                {name: "رياضة 1", n: 30, f: 45, t: 75, grade: "جيد جداً", colorClass: "row-blue-white"},
+                {name: "جيولوجيا هندسية", n: 26, f: 40, t: 66, grade: "جيد", colorClass: "row-blue-white"},
+                {name: "استاتيكا", n: 25, f: 35, t: 60, grade: "م قبول", colorClass: "row-yellow-black"},
+                {name: "مبادي العلوم الساسية", n: 20, f: 36, t: 56, grade: "م قبول", colorClass: "row-yellow-black"}
+            ];
+            
+            let rows = "";
+            data.forEach(item => {
+                rows += `<tr class="${item.colorClass}">
+                    <td class="status-cell">${item.grade}</td>
+                    <td>${item.t}</td>
+                    <td>${item.f}</td>
+                    <td>${item.n}</td>
+                    <td>${item.name}</td>
+                </tr>`;
+            });
+            document.getElementById('results-body').innerHTML = rows;
+        }
+    </script>
+</body>
+</html>
